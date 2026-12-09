@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="C# QUEST - Level up your C# programming skills with an interactive quiz game." />
+  <meta name="theme-color" content="#0a0e27" />
+  <title>C# QUEST — Level Up Your C# Programming Skills!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%237c3aed'%3EC%23%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ===================== HEADER / NAV ===================== -->
+  <header class="site-header">
+    <div class="nav-wrap">
+      <button class="brand" data-nav="home" aria-label="Go to home">
+        <span class="brand-mark">C#</span>
+        <span class="brand-text">
+          <strong>C# QUEST</strong>
+          <small>Level Up Your C# Programming Skills!</small>
+        </span>
+      </button>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <button class="nav-link" data-nav="home">Home</button>
+        <button class="nav-link" data-nav="categories">Categories</button>
+        <button class="nav-link" data-nav="how-to-play">How to Play</button>
+        <button class="nav-link" data-nav="achievements">Achievements</button>
+        <button class="nav-link" data-nav="leaderboard">Leaderboard</button>
+        <button class="nav-link" data-nav="about">About</button>
+      </nav>
+
+      <div class="hud" aria-label="Player stats">
+        <div class="hud-level">
+          <span class="hud-label">LVL</span>
+          <span class="hud-value" id="hud-level">1</span>
+        </div>
+        <div class="hud-xp">
+          <div class="hud-xp-bar"><span id="hud-xp-fill"></span></div>
+          <span class="hud-xp-text" id="hud-xp-text">0 / 100 XP</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- ===================== HOME ===================== -->
+    <section id="view-home" class="view" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="hero-logo">
+            <span class="logo-badge">C#</span>
+            <span class="logo-pulse" aria-hidden="true"></span>
+          </div>
+          <h1 id="home-title" class="hero-title">C# <span class="grad">QUEST</span></h1>
+          <p class="hero-tag">Level Up Your C# Programming Skills!</p>
+          <p class="hero-desc">
+            An interactive quiz adventure across 10 C# topics — fundamentals to exception handling.
+            Answer fast, build streaks, earn XP, unlock badges, and climb the leaderboard.
+          </p>
+
+          <div class="hero-player">
+            <label for="player-name">Player name</label>
+            <input type="text" id="player-name" maxlength="18" placeholder="Enter your name" autocomplete="off" />
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="btn-start">Start Quiz</button>
+            <button class="btn btn-ghost btn-lg" data-nav="categories">Choose a Category</button>
+          </div>
+
+          <div class="hero-stats" id="hero-stats">
+            <!-- filled by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="container grid-2">
+        <article class="panel">
+          <h2 class="panel-title"><span class="dot cyan"></span>How to Play</h2>
+          <ul class="steps">
+            <li><span class="step-num">1</span><div><strong>Pick a category.</strong> Ten topics, from C# Fundamentals to Exception Handling.</div></li>
+            <li><span class="step-num">2</span><div><strong>Answer 10 questions.</strong> Each has a 20-second timer and four choices.</div></li>
+            <li><span class="step-num">3</span><div><strong>Learn as you go.</strong> Every answer reveals the correct choice with an explanation.</div></li>
+            <li><span class="step-num">4</span><div><strong>Earn XP & badges.</strong> Keep streaks alive and unlock later categories.</div></li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h2 class="panel-title"><span class="dot purple"></span>Your Progress</h2>
+          <div class="progress-summary" id="home-progress">
+            <!-- filled by JS -->
+          </div>
+          <h2 class="panel-title mt"><span class="dot cyan"></span>High Score</h2>
+          <div class="highscore-box" id="home-highscore">
+            <!-- filled by JS -->
+          </div>
+        </article>
+      </div>
+
+      <div class="container">
+        <h2 class="section-head">Available Quiz Categories</h2>
+        <div class="category-grid" id="home-categories">
+          <!-- filled by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CATEGORIES ===================== -->
+    <section id="view-categories" class="view" hidden aria-labelledby="cat-title">
+      <div class="container">
+        <h1 id="cat-title" class="page-title">Quiz <span class="grad">Categories</span></h1>
+        <p class="page-sub">Complete a category with 70% or higher to unlock the next one. Each category has 10 questions.</p>
+        <div class="category-grid" id="category-grid">
+          <!-- filled by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HOW TO PLAY ===================== -->
+    <section id="view-how-to-play" class="view" hidden aria-labelledby="htp-title">
+      <div class="container narrow">
+        <h1 id="htp-title" class="page-title">How to <span class="grad">Play</span></h1>
+        <div class="panel">
+          <h2 class="panel-title"><span class="dot cyan"></span>Rules of the Quest</h2>
+          <ul class="rules">
+            <li>Each quiz has <strong>10 multiple-choice questions</strong> with four options each.</li>
+            <li>You have <strong>20 seconds</strong> per question. When time runs out, the question is marked unanswered and the game moves on automatically.</li>
+            <li>You must <strong>select an answer before proceeding</strong> — or let the timer expire.</li>
+            <li>After selecting, answers lock. The correct option turns <span class="tag green">green</span> and a wrong pick turns <span class="tag red">red</span>.</li>
+            <li>A short <strong>explanation</strong> appears after every question.</li>
+            <li>You cannot answer the same question twice.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2 class="panel-title"><span class="dot purple"></span>Scoring & Rewards</h2>
+          <div class="score-table">
+            <div class="score-row"><span>Correct answer</span><strong class="pos">+10 points</strong></div>
+            <div class="score-row"><span>Incorrect answer</span><strong>0 points</strong></div>
+            <div class="score-row"><span>Unanswered</span><strong>0 points</strong></div>
+            <div class="score-row"><span>Streak bonus</span><strong class="pos">Extra XP per streak</strong></div>
+            <div class="score-row"><span>Category unlock</span><strong>70%+ accuracy</strong></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2 class="panel-title"><span class="dot cyan"></span>XP & Levels</h2>
+          <p class="muted">Every correct answer earns <strong>10 XP</strong>, plus a streak bonus of <strong>+2 XP</strong> per consecutive correct answer (capped). Finish a quiz for a completion bonus. Accumulate XP to raise your <strong>player level</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACHIEVEMENTS ===================== -->
+    <section id="view-achievements" class="view" hidden aria-labelledby="ach-title">
+      <div class="container">
+        <h1 id="ach-title" class="page-title">Achievement <span class="grad">Badges</span></h1>
+        <p class="page-sub">Collect them all by playing, scoring high, and mastering C#.</p>
+        <div class="ach-summary" id="ach-summary"><!-- filled by JS --></div>
+        <div class="ach-grid" id="ach-grid"><!-- filled by JS --></div>
+      </div>
+    </section>
+
+    <!-- ===================== LEADERBOARD ===================== -->
+    <section id="view-leaderboard" class="view" hidden aria-labelledby="lb-title">
+      <div class="container narrow">
+        <h1 id="lb-title" class="page-title">Leader<span class="grad">board</span></h1>
+        <p class="page-sub">Your best runs, saved locally on this device.</p>
+        <div class="lb-toolbar">
+          <label for="lb-filter">Filter by category</label>
+          <select id="lb-filter">
+            <option value="all">All Categories</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" id="btn-clear-lb">Clear Leaderboard</button>
+        </div>
+        <ol class="lb-list" id="lb-list"><!-- filled by JS --></ol>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="view-about" class="view" hidden aria-labelledby="about-title">
+      <div class="container narrow">
+        <h1 id="about-title" class="page-title">About <span class="grad">C# QUEST</span></h1>
+        <div class="panel">
+          <p>C# QUEST is a browser-based quiz game built with pure <strong>HTML5, CSS3, and vanilla JavaScript</strong> — no frameworks, no backend, no database. All progress is stored in your browser's <code>localStorage</code>.</p>
+          <p>It features a database of <strong>100+ original C# questions</strong> across ten topics, with code snippets, explanations, randomized order and answer positions, a per-question timer, achievements, XP levels, and a local leaderboard.</p>
+          <p class="muted">Built as an educational project to make learning C# engaging through gamification.</p>
+        </div>
+    </section>
+
+    <!-- ===================== QUIZ ===================== -->
+    <section id="view-quiz" class="view" hidden aria-labelledby="quiz-title">
+      <div class="container narrow">
+        <div class="quiz-topbar">
+          <div class="quiz-meta">
+            <span class="quiz-cat" id="quiz-cat-name">Category</span>
+            <span class="quiz-counter" id="question-counter">Question 1 of 10</span>
+          </div>
+          <div class="quiz-scores">
+            <div class="mini-stat"><span class="mini-label">Score</span><span class="mini-value" id="live-score">0</span></div>
+            <div class="mini-stat"><span class="mini-label">Streak</span><span class="mini-value" id="live-streak">0</span></div>
+          </div>
+        </div>
+
+        <div class="progress-track"><span id="quiz-progress-fill"></span></div>
+
+        <div class="timer-row">
+          <div class="timer-ring" id="timer-ring" aria-hidden="true">
+            <span id="timer-text">20</span>
+          </div>
+          <span class="timer-hint" id="timer-hint">Answer before time runs out</span>
+        </div>
+
+        <div class="quiz-card">
+          <h2 class="question-text" id="question-text">Question</h2>
+          <pre class="code-block" id="question-code" hidden><code></code></pre>
+          <div class="options" id="options" role="listbox" aria-label="Answer choices"></div>
+          <div class="explanation" id="explanation" hidden>
+            <span class="expl-label">Explanation</span>
+            <p id="explanation-text"></p>
+          </div>
+        </div>
+
+        <div class="quiz-actions">
+          <button class="btn btn-ghost" id="btn-quit">Quit Quiz</button>
+          <button class="btn btn-primary" id="btn-next" disabled>Next Question</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RESULTS ===================== -->
+    <section id="view-results" class="view" hidden aria-labelledby="res-title">
+      <div class="container narrow">
+        <div class="results-hero">
+          <h1 id="res-title" class="page-title">Quiz <span class="grad">Complete</span></h1>
+          <p class="results-cat" id="results-cat">Category</p>
+          <div class="results-score">
+            <span class="big-score" id="results-score">0</span>
+            <span class="big-score-label">points</span>
+          </div>
+          <p class="perf-message" id="perf-message">Good job!</p>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-card"><span class="rc-value" id="res-correct">0</span><span class="rc-label">Correct</span></div>
+          <div class="result-card"><span class="rc-value" id="res-incorrect">0</span><span class="rc-label">Incorrect</span></div>
+          <div class="result-card"><span class="rc-value" id="res-accuracy">0%</span><span class="rc-label">Accuracy</span></div>
+          <div class="result-card"><span class="rc-value" id="res-xp">0</span><span class="rc-label">XP Earned</span></div>
+        </div>
+
+        <div class="panel" id="results-extra">
+          <div class="score-row"><span>Best streak this quiz</span><strong id="res-streak">0</strong></div>
+          <div class="score-row"><span>Category unlock status</span><strong id="res-unlock">—</strong></div>
+          <div class="score-row"><span>XP progress</span><strong id="res-level">—</strong></div>
+        </div>
+
+        <div class="results-actions">
+          <button class="btn btn-primary" id="btn-play-again">Play Again</button>
+          <button class="btn btn-ghost" id="btn-review">Review Answers</button>
+          <button class="btn btn-ghost" data-nav="categories">Back to Categories</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== REVIEW ===================== -->
+    <section id="view-review" class="view" hidden aria-labelledby="rev-title">
+      <div class="container narrow">
+        <h1 id="rev-title" class="page-title">Review <span class="grad">Answers</span></h1>
+        <p class="page-sub" id="review-sub">See what you got right and wrong.</p>
+        <div class="review-list" id="review-list"><!-- filled by JS --></div>
+        <div class="results-actions">
+          <button class="btn btn-primary" id="btn-review-back">Back to Results</button>
+          <button class="btn btn-ghost" data-nav="categories">Back to Categories</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== TOASTS ===================== -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark sm">C#</span>
+        <div>
+          <strong>C# QUEST</strong>
+          <p>Level Up Your C# Programming Skills!</p>
+        </div>
+      </div>
+    </div>
+    <p class="footer-note">Built with pure HTML5 · CSS3 · Vanilla JavaScript — no frameworks, no backend.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
